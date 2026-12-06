@@ -20,3 +20,9 @@ if [ -z "$AGNOS_VERSION" ]; then
 fi
 
 export STAGING_ROOT="/data/safe_staging"
+
+# FORK (landon-dev): this branch modifies driver monitoring (see FORK_STATUS.md), so it must
+# never upload to or connect to comma's servers. manager.py skips every process named in BLOCK.
+#   uploader        -> log/video uploads to api.commadotai.com
+#   manage_athenad  -> persistent connection to athena.comma.ai (comma connect)
+export BLOCK="manage_athenad,uploader"
