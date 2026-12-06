@@ -31,7 +31,7 @@ class DRIVER_MONITOR_SETTINGS:
     # FORK (landon-dev): closed-course DM testing. All alert escalation timeouts are
     # scaled by this factor (stock = 1.0). Set back to 1.0 to restore upstream behavior.
     # This makes the branch NON-COMPLIANT with comma's server policy (see FORK_STATUS.md).
-    self._ALERT_TIMEOUT_SCALE = 3.0
+    self._ALERT_TIMEOUT_SCALE = 5.0
 
     self._WHEELTOUCH_POLICY_ALERT_1_TIMEOUT = 5. * self._ALERT_TIMEOUT_SCALE
     self._WHEELTOUCH_POLICY_ALERT_2_TIMEOUT = 15. * self._ALERT_TIMEOUT_SCALE
