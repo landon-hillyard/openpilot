@@ -28,12 +28,17 @@ class DRIVER_MONITOR_SETTINGS:
     # https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202501899
     self._ALERT_MIN_SPEED = 2.8  # 10 km/h
 
-    self._WHEELTOUCH_POLICY_ALERT_1_TIMEOUT = 5.
-    self._WHEELTOUCH_POLICY_ALERT_2_TIMEOUT = 15.
-    self._WHEELTOUCH_POLICY_ALERT_3_TIMEOUT = 25.
-    self._VISION_POLICY_ALERT_1_TIMEOUT = 5.
-    self._VISION_POLICY_ALERT_2_TIMEOUT = 8.
-    self._VISION_POLICY_ALERT_3_TIMEOUT = 13.
+    # FORK (landon-dev): closed-course DM testing. All alert escalation timeouts are
+    # scaled by this factor (stock = 1.0). Set back to 1.0 to restore upstream behavior.
+    # This makes the branch NON-COMPLIANT with comma's server policy (see FORK_STATUS.md).
+    self._ALERT_TIMEOUT_SCALE = 3.0
+
+    self._WHEELTOUCH_POLICY_ALERT_1_TIMEOUT = 5. * self._ALERT_TIMEOUT_SCALE
+    self._WHEELTOUCH_POLICY_ALERT_2_TIMEOUT = 15. * self._ALERT_TIMEOUT_SCALE
+    self._WHEELTOUCH_POLICY_ALERT_3_TIMEOUT = 25. * self._ALERT_TIMEOUT_SCALE
+    self._VISION_POLICY_ALERT_1_TIMEOUT = 5. * self._ALERT_TIMEOUT_SCALE
+    self._VISION_POLICY_ALERT_2_TIMEOUT = 8. * self._ALERT_TIMEOUT_SCALE
+    self._VISION_POLICY_ALERT_3_TIMEOUT = 13. * self._ALERT_TIMEOUT_SCALE
 
     # no response = alert_3 sustained for certain amount of time
     self._NO_RESPONSE_TIMEOUT = 5.
