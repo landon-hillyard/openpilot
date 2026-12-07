@@ -90,6 +90,15 @@ function launch {
   # write tmux scrollback to a file
   tmux capture-pane -pq -S-1000 > /tmp/launch_log
 
+  # FORK (landon-dev): stock openpilot clears stale segment .lock files when the uploader starts
+  # (uploader.clear_locks). The uploader is blocked on this fork (see launch_env.sh), so do the same
+  # cleanup here, before anything is recording. Without it, the last segment of every drive that
+  # ended in a power cut stays locked and the deleter can never rotate it out. Only .lock files are
+  # removed; video and logs are untouched.
+  if [ -d /data/media/0/realdata ]; then
+    find /data/media/0/realdata -mindepth 2 -maxdepth 2 -type f -name '*.lock' -delete
+  fi
+
   # start manager
   cd openpilot/system/manager
   if [ ! -f "$DIR/prebuilt" ]; then
