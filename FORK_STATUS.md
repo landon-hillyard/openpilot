@@ -11,13 +11,14 @@
 
 - openpilot/selfdrive/monitoring/policy.py — under openpilot/selfdrive/monitoring/
 
-## All files changed from base (6)
+## All files changed from base (7)
 
 ```
 M	.gitmodules
 A	fork/gen_fork_status.sh
 A	fork/install_hooks.sh
 A	fork/pre-push
+M	launch_chffrplus.sh
 M	launch_env.sh
 M	openpilot/selfdrive/monitoring/policy.py
 ```
