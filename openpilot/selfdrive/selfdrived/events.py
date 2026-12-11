@@ -404,12 +404,6 @@ EVENTS: dict[int, dict[str, Alert | AlertCallbackType]] = {
                                        "Ensure road ahead is clear"),
   },
 
-  # FORK (landon-dev)
-  EventName.dmResearchMode: {
-    ET.PERMANENT: NormalPermanentAlert("DM Research Mode: Closed Course Only",
-                                       "Driver monitoring alerts 20x slower than stock"),
-  },
-
   EventName.bigModelLoading: {
     ET.NO_ENTRY: NoEntryAlert("Big Model Loading"),
   },

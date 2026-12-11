@@ -184,6 +184,11 @@ class AugmentedRoadView(CameraView):
 
     self._fade_texture = gui_app.texture("icons_mici/onroad/onroad_fade.png")
 
+    # FORK (landon-dev): small corner marker while closed-course DM research mode is on
+    self._dm_research_active = False
+    self._dm_research_checked_t = -1.0
+    self._dm_research_font = gui_app.font(FontWeight.BOLD)
+
   def is_swiping_left(self) -> bool:
     """Check if currently swiping left (for scroller to disable)."""
     return self._bookmark_icon.is_swiping_left()
@@ -198,6 +203,25 @@ class AugmentedRoadView(CameraView):
       self._offroad_label.set_text("openpilot can't start\ncheck alerts")
     else:
       self._offroad_label.set_text("start the car to\nuse openpilot")
+
+  def _draw_dm_research_marker(self, rect: rl.Rectangle):
+    # FORK (landon-dev): upper-right pill, drawn under alerts so it never covers them
+    now = rl.get_time()
+    if now - self._dm_research_checked_t > 1.0:
+      self._dm_research_checked_t = now
+      self._dm_research_active = ui_state.params.get_bool("DMResearchMode")
+    if not self._dm_research_active:
+      return
+
+    text = "DM RESEARCH"
+    font_size = 28
+    text_size = rl.measure_text_ex(self._dm_research_font, text, font_size, 0)
+    pad_x, pad_y, margin = 14, 6, 12
+    w = text_size.x + pad_x * 2
+    h = text_size.y + pad_y * 2
+    pill = rl.Rectangle(rect.x + rect.width - margin - w, rect.y + margin, w, h)
+    rl.draw_rectangle_rounded(pill, 1.0, 10, rl.Color(255, 115, 0, 200))
+    rl.draw_text_ex(self._dm_research_font, text, rl.Vector2(pill.x + pad_x, pill.y + pad_y), font_size, 0, rl.Color(255, 255, 255, 240))
 
   def _handle_mouse_release(self, mouse_pos: MousePos):
     # Don't trigger click callback if bookmark was triggered
@@ -257,6 +281,7 @@ class AugmentedRoadView(CameraView):
     self._hud_renderer.set_can_draw_top_icons(alert_to_render is None)
     self._hud_renderer.set_wheel_critical_icon(alert_to_render is not None and not not_animating_out and
                                                alert_to_render.visual_alert == car.CarControl.HUDControl.VisualAlert.steerRequired)
+    self._draw_dm_research_marker(self._content_rect)
     self._alert_renderer.render(self._content_rect)
     self._hud_renderer.render(self._content_rect)
 
