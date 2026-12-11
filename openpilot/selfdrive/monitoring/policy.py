@@ -32,13 +32,11 @@ class DRIVER_MONITOR_SETTINGS:
     # scaled by this factor (stock = 1.0). Set back to 1.0 to restore upstream behavior.
     # This makes the branch NON-COMPLIANT with comma's server policy (see FORK_STATUS.md).
     self._ALERT_TIMEOUT_SCALE = 5.0
+    # FORK (landon-dev): scale used only while the DMResearchMode param is on. That param is
+    # switched on by hand per drive and cleared at every boot and every time the car turns off.
+    self._RESEARCH_ALERT_TIMEOUT_SCALE = 20.0
 
-    self._WHEELTOUCH_POLICY_ALERT_1_TIMEOUT = 5. * self._ALERT_TIMEOUT_SCALE
-    self._WHEELTOUCH_POLICY_ALERT_2_TIMEOUT = 15. * self._ALERT_TIMEOUT_SCALE
-    self._WHEELTOUCH_POLICY_ALERT_3_TIMEOUT = 25. * self._ALERT_TIMEOUT_SCALE
-    self._VISION_POLICY_ALERT_1_TIMEOUT = 5. * self._ALERT_TIMEOUT_SCALE
-    self._VISION_POLICY_ALERT_2_TIMEOUT = 8. * self._ALERT_TIMEOUT_SCALE
-    self._VISION_POLICY_ALERT_3_TIMEOUT = 13. * self._ALERT_TIMEOUT_SCALE
+    self.set_alert_timeout_scale(self._ALERT_TIMEOUT_SCALE)
 
     # no response = alert_3 sustained for certain amount of time
     self._NO_RESPONSE_TIMEOUT = 5.
@@ -92,6 +90,16 @@ class DRIVER_MONITOR_SETTINGS:
     self._WHEELPOS_DATA_AVG = 0.03
     self._WHEELPOS_DATA_VAR = 3*5.5e-5
     self._WHEELPOS_MAX_COUNT = -1
+
+  def set_alert_timeout_scale(self, scale):
+    # stock upstream timeouts (seconds) times the given scale
+    self.alert_timeout_scale = scale
+    self._WHEELTOUCH_POLICY_ALERT_1_TIMEOUT = 5. * scale
+    self._WHEELTOUCH_POLICY_ALERT_2_TIMEOUT = 15. * scale
+    self._WHEELTOUCH_POLICY_ALERT_3_TIMEOUT = 25. * scale
+    self._VISION_POLICY_ALERT_1_TIMEOUT = 5. * scale
+    self._VISION_POLICY_ALERT_2_TIMEOUT = 8. * scale
+    self._VISION_POLICY_ALERT_3_TIMEOUT = 13. * scale
 
 class DriverPose:
   def __init__(self, settings):
@@ -176,6 +184,15 @@ class DriverMonitoring:
 
     self._reset_awareness()
     self._set_policy(MonitoringPolicy.vision)
+
+  def set_research_mode(self, enabled):
+    # FORK (landon-dev): switch alert timeouts between the default and research scales.
+    # Awareness is a fraction, so it carries over; thresholds and step size are recomputed.
+    scale = self.settings._RESEARCH_ALERT_TIMEOUT_SCALE if enabled else self.settings._ALERT_TIMEOUT_SCALE
+    if scale == self.settings.alert_timeout_scale:
+      return
+    self.settings.set_alert_timeout_scale(scale)
+    self._set_policy(self.active_policy)
 
   def _reset_awareness(self):
     self.awareness = 1.

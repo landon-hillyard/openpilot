@@ -181,6 +181,10 @@ class SelfdriveD:
     if not self.enabled and not model_unavailable:
       self.big_model_active = False
 
+    # FORK (landon-dev): always-visible banner while closed-course DM research mode is on
+    if self.params.get_bool("DMResearchMode"):
+      self.events.add(EventName.dmResearchMode)
+
     if self.sm.recv_frame['lateralManeuverPlan'] > 0:
       self.events.add(EventName.lateralManeuver)
       self.startup_event = None
