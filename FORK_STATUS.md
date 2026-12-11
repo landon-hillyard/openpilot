@@ -12,7 +12,7 @@
 - openpilot/selfdrive/monitoring/dmonitoringd.py — under openpilot/selfdrive/monitoring/
 - openpilot/selfdrive/monitoring/policy.py — under openpilot/selfdrive/monitoring/
 
-## All files changed from base (14)
+## All files changed from base (11)
 
 ```
 M	.gitmodules
@@ -21,14 +21,11 @@ A	fork/install_hooks.sh
 A	fork/pre-push
 M	launch_chffrplus.sh
 M	launch_env.sh
-M	openpilot/cereal/log.capnp
 M	openpilot/common/params_keys.h
 M	openpilot/selfdrive/monitoring/dmonitoringd.py
 M	openpilot/selfdrive/monitoring/policy.py
-M	openpilot/selfdrive/selfdrived/events.py
-M	openpilot/selfdrive/selfdrived/selfdrived.py
-M	openpilot/selfdrive/ui/layouts/settings/developer.py
 M	openpilot/selfdrive/ui/mici/layouts/settings/developer.py
+M	openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
 ```
 
 _FORK_STATUS.md itself is excluded from the list._
